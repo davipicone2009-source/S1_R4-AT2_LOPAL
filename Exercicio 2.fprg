@@ -1,23 +1,24 @@
-'<?xml version="1.0"?>
+<?xml version="1.0"?>
 <flowgorithm fileversion="4.2">
     <attributes>
         <attribute name="name" value="Lopal Atividade"/>
         <attribute name="authors" value="I1HN"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-04-15 09:48:48 "/>
+        <attribute name="saved" value="2026-04-22 08:13:33 "/>
         <attribute name="created" value="STFITjtFQ0U0MzZTRU5BSTsyMDI2LTA0LTE1OyIwNzozNzozOCAiOzIyMDU="/>
-        <attribute name="edited" value="STFITjtFQ0U0MzZTRU5BSTsyMDI2LTA0LTE1OyIwOTo0ODo0OCAiOzI7MjMxOQ=="/>
+        <attribute name="edited" value="STFITjtFQ0U0MzZTRU5BSTsyMDI2LTA0LTIyOyIwODoxMzozMyAiOzM7MjMwMw=="/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
         <body>
-            <declare name="valCompra, desconto, cashback" type="Real" array="False" size=""/>
+            <declare name="valCompra, desconto, cashback, valTotal" type="Real" array="False" size=""/>
             <output expression="&quot;Digite um n&#250;mero inteiro de um valor de sua compra!&quot;" newline="True"/>
             <input variable="valCompra"/>
             <if expression="valCompra &gt;= 150">
                 <then>
-                    <assign variable="desconto" expression="valCompra - (valCompra * 2/100)"/>
-                    <output expression="&quot;Sua compra passou de 150,00, por isso ser&#225; descontado o valor de:&quot; &amp;desconto" newline="True"/>
+                    <assign variable="desconto" expression="valCompra * 2/100"/>
+                    <assign variable="valTotal" expression="valCompra - desconto"/>
+                    <output expression="&quot;Sua compra passou de 150,00, por isso ser&#225; descontado o valor de:&quot; &amp;desconto&amp; &quot; O valor com desconto ser&#225; de: &quot;&amp;valTotal" newline="True"/>
                 </then>
                 <else>
                     <assign variable="cashback" expression="valCompra * 2/100"/>
